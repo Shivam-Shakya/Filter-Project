@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter Projects</title>
+    <style>
+        :root {
+            --accent: #088786;
+            --muted: #f4f7f7;
+            --card: #ffffff;
+            --glass: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html,
+        body {
+            height: 100%;
+            font-family: Inter, Segoe UI, Arial, sans-serif;
+            background: linear-gradient(135deg, #e9f6f5 0%, #ffffff 100%);
+            color: #1f2933
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 36px auto;
+            padding: 24px
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px
+        }
+
+        h1 {
+            font-size: 24px;
+            color: var(--accent);
+            letter-spacing: 0.6px
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .control {
+            background: var(--card);
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+        }
+
+        input[type="search"],
+        select {
+            border: 1px solid #e6eef0;
+            padding: 10px 12px;
+            font-size: 15px;
+            border-radius: 6px;
+            min-width: 160px
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        main {
+            background: transparent
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: transparent
+        }
+
+        thead th {
+            text-align: left;
+            padding: 12px 14px;
+            font-size: 14px;
+            color: #083;
+            background: transparent;
+            color: #0b5560
+        }
+
+        tbody tr {
+            background: var(--card);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: table-row;
+            box-shadow: 0 4px 10px rgba(16, 24, 40, 0.04)
+        }
+
+        td {
+            padding: 12px 14px;
+            font-size: 15px;
+            vertical-align: middle
+        }
+
+        tbody tr+tr td {
+            border-top: 1px solid #f2f6f6
+        }
+
+        tbody tr:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 24, 40, 0.07)
+        }
+
+        .badge {
+            display: inline-block;
+            background: #eef9f8;
+            color: var(--accent);
+            padding: 6px 8px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 13px
+        }
+
+        .meta {
+            color: #6b7280;
+            font-size: 13px
+        }
+
+        .count {
+            font-size: 13px;
+            color: #6b7280
+        }
+
+        @media (max-width:720px) {
+            thead {
+                display: none
+            }
+
+            tbody tr {
+                display: block;
+                padding: 12px
+            }
+
+            td {
+                display: flex;
+                justify-content: space-between;
+                padding: 10px 0
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: stretch
+            }
+
+            input[type="search"],
+            select {
+                width: 100%
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Filterable Team Directory</h1>
+            <div class="count" id="resultCount">Showing 0 of 0</div>
+        </header>
+
+        <div class="controls">
+            <div class="control"><input type="search" id="nameFilter" placeholder="Search name..." /></div>
+            <div class="control">
+                <select id="degreeFilter">
+                    <option value="all">All Degrees</option>
+                    <option>BCA</option>
+                    <option>BSc</option>
+                    <option>BA</option>
+                    <option>MCA</option>
+                    <option>MTech</option>
+                </select>
+            </div>
+            <div class="control">
+                <select id="professionFilter">
+                    <option value="all">All Professions</option>
+                    <option>Front End Developer</option>
+                    <option>Back End Developer</option>
+                    <option>Full Stack Developer</option>
+                    <option>UI/UX Designer</option>
+                    <option>QA Engineer</option>
+                </select>
+            </div>
+            <div class="control"><button id="clearBtn">Clear</button></div>
+        </div>
+
+        <main>
+            <table id="myTable" aria-describedby="resultCount">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Degree</th>
+                        <th>Profession</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Shivam <div class="meta">Location: Pune</div>
+                        </td>
+                        <td>BCA</td>
+                        <td>Front End Developer</td>
+                    </tr>
+                    <tr>
+                        <td>Akash <div class="meta">Location: Delhi</div>
+                        </td>
+                        <td>MCA</td>
+                        <td>Full Stack Developer</td>
+                    </tr>
+                    <tr>
+                        <td>Pankaj <div class="meta">Location: Mumbai</div>
+                        </td>
+                        <td>BSc</td>
+                        <td>Back End Developer</td>
+                    </tr>
+                    <tr>
+                        <td>Jatin <div class="meta">Location: Bangalore</div>
+                        </td>
+                        <td>MTech</td>
+                        <td>QA Engineer</td>
+                    </tr>
+                    <tr>
+                        <td>Malik <div class="meta">Location: Noida</div>
+                        </td>
+                        <td>BCA</td>
+                        <td>Front End Developer</td>
+                    </tr>
+                    <tr>
+                        <td>Mihir <div class="meta">Location: Jaipur</div>
+                        </td>
+                        <td>BA</td>
+                        <td>UI/UX Designer</td>
+                    </tr>
+                    <tr>
+                        <td>Ritik <div class="meta">Location: Lucknow</div>
+                        </td>
+                        <td>BCA</td>
+                        <td>Back End Developer</td>
+                    </tr>
+                    <tr>
+                        <td>Kapil <div class="meta">Location: Chennai</div>
+                        </td>
+                        <td>MCA</td>
+                        <td>Full Stack Developer</td>
+                    </tr>
+                    <tr>
+                        <td>Mohit <div class="meta">Location: Kolkata</div>
+                        </td>
+                        <td>BSc</td>
+                        <td>Front End Developer</td>
+                    </tr>
+                    <tr>
+                        <td>Neha <div class="meta">Location: Pune</div>
+                        </td>
+                        <td>MCA</td>
+                        <td>Front End Developer</td>
+                    </tr>
+                    <tr>
+                        <td>Ravi <div class="meta">Location: Delhi</div>
+                        </td>
+                        <td>BCA</td>
+                        <td>QA Engineer</td>
+                    </tr>
+                    <tr>
+                        <td>Sonia <div class="meta">Location: Mumbai</div>
+                        </td>
+                        <td>BA</td>
+                        <td>UI/UX Designer</td>
+                    </tr>
+                    <tr>
+                        <td>Vikram <div class="meta">Location: Bangalore</div>
+                        </td>
+                        <td>MTech</td>
+                        <td>Back End Developer</td>
+                    </tr>
+                    <tr>
+                        <td>Karan <div class="meta">Location: Jaipur</div>
+                        </td>
+                        <td>BCA</td>
+                        <td>Full Stack Developer</td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            const nameInput = document.getElementById('nameFilter');
+            const degreeSelect = document.getElementById('degreeFilter');
+            const professionSelect = document.getElementById('professionFilter');
+            const clearBtn = document.getElementById('clearBtn');
+            const table = document.getElementById('myTable');
+            const tbody = table.querySelector('tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            const resultCount = document.getElementById('resultCount');
+
+            function filterRows() {
+                const nameQ = nameInput.value.trim().toLowerCase();
+                const degreeQ = degreeSelect.value.toLowerCase();
+                const profQ = professionSelect.value.toLowerCase();
+
+                let visible = 0;
+                rows.forEach(r => {
+                    const cells = r.getElementsByTagName('td');
+                    const name = (cells[0]?.textContent || '').toLowerCase();
+                    const degree = (cells[1]?.textContent || '').toLowerCase();
+                    const prof = (cells[2]?.textContent || '').toLowerCase();
+
+                    const matchName = nameQ === '' || name.indexOf(nameQ) !== -1;
+                    const matchDegree = degreeQ === 'all' || degree.indexOf(degreeQ) !== -1;
+                    const matchProf = profQ === 'all' || prof.indexOf(profQ) !== -1;
+
+                    if (matchName && matchDegree && matchProf) {
+                        r.style.display = '';
+                        visible++;
+                    } else {
+                        r.style.display = 'none';
+                    }
+                });
+
+                resultCount.textContent = `Showing ${visible} of ${rows.length}`;
+            }
+
+            // events
+            nameInput.addEventListener('input', filterRows);
+            degreeSelect.addEventListener('change', filterRows);
+            professionSelect.addEventListener('change', filterRows);
+            clearBtn.addEventListener('click', () => {
+                nameInput.value = '';
+                degreeSelect.value = 'all';
+                professionSelect.value = 'all';
+                filterRows();
+            });
+
+            // initialize
+            filterRows();
+        })();
+    </script>
+</body>
+
+</html>
